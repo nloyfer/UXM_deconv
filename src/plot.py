@@ -72,7 +72,7 @@ class PlotDeconv:
         nr_colors = int(math.ceil(nr_tissues / len(hatches)) + 1)
 
         # generate bars colors:
-        cmap = matplotlib.cm.get_cmap(COLOR_MAP)
+        cmap = matplotlib.colormaps[COLOR_MAP]  # cm.get_cmap was removed in matplotlib 3.9
         norm = matplotlib.colors.Normalize(vmin=0.0, vmax=float(nr_colors))
         colors = [cmap(norm(k)) for k in range(nr_colors)]
 
